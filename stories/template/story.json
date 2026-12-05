@@ -892,6 +892,51 @@
     ],
     "delivery": [
       {
+        "id": "delivery-shop-01",
+        "title": "轻食研究所",
+        "body": "低脂轻食 · 新鲜现做\n主打健康餐和均衡搭配。",
+        "time": "营业中",
+        "sender": "轻食研究所",
+        "kind": "event",
+        "folder": "商家",
+        "meta": {
+          "rating": "4.9",
+          "duration": "约 30 分钟",
+          "price": "28 起",
+          "address": "苏新皓的常用配送地址"
+        }
+      },
+      {
+        "id": "delivery-shop-02",
+        "title": "日常餐桌",
+        "body": "家常简餐 · 工作日午餐\n简单、清爽，适合一个人吃饭。",
+        "time": "营业中",
+        "sender": "日常餐桌",
+        "kind": "event",
+        "folder": "商家",
+        "meta": {
+          "rating": "4.8",
+          "duration": "约 35 分钟",
+          "price": "22 起",
+          "address": "苏新皓的常用配送地址"
+        }
+      },
+      {
+        "id": "delivery-shop-03",
+        "title": "早安厨房",
+        "body": "早餐 · 三明治与咖啡\n提供三明治、轻食和热饮。",
+        "time": "营业中",
+        "sender": "早安厨房",
+        "kind": "event",
+        "folder": "商家",
+        "meta": {
+          "rating": "4.7",
+          "duration": "约 25 分钟",
+          "price": "16 起",
+          "address": "苏新皓的常用配送地址"
+        }
+      },
+      {
         "id": "delivery-order-01",
         "title": "香煎三文鱼藜麦饭",
         "body": "已完成 · 健康轻食",
@@ -899,8 +944,13 @@
         "time": "昨天 19:12",
         "meta": {
           "store": "轻食研究所",
-          "price": "¥38"
-        }
+          "price": "38",
+          "status": "已完成",
+          "address": "苏新皓的常用配送地址",
+          "number": "订单 2026-1128-01"
+        },
+        "folder": "订单",
+        "sender": "轻食研究所"
       },
       {
         "id": "delivery-order-02",
@@ -910,8 +960,13 @@
         "time": "前天 12:24",
         "meta": {
           "store": "日常餐桌",
-          "price": "¥29"
-        }
+          "price": "29",
+          "status": "已完成",
+          "address": "苏新皓的常用配送地址",
+          "number": "订单 2026-1127-02"
+        },
+        "folder": "订单",
+        "sender": "日常餐桌"
       },
       {
         "id": "delivery-order-03",
@@ -921,8 +976,13 @@
         "time": "周一 08:16",
         "meta": {
           "store": "早安厨房",
-          "price": "¥22"
-        }
+          "price": "22",
+          "status": "已完成",
+          "address": "苏新皓的常用配送地址",
+          "number": "订单 2026-1126-03"
+        },
+        "folder": "订单",
+        "sender": "早安厨房"
       }
     ],
     "maps": [
