@@ -3,11 +3,11 @@
   "id": "su-xinhao-found-phone",
   "title": "苏新皓的手机",
   "description": "虚构的爱情向捡手机互动故事。当前版本呈现苏新皓手机尚未触发剧情时的日常初始状态。",
-  "revision": 4,
+  "revision": 5,
   "phone": {
     "owner": "苏新皓",
     "date": "2026-11-17",
-    "time": "19:42",
+    "time": "19:17",
     "battery": 68,
     "network": "5G",
     "wallpaper": "sage",
@@ -31,7 +31,9 @@
     "delivery",
     "maps",
     "music",
-    "appstore"
+    "appstore",
+    "redbook",
+    "douyin"
   ],
   "contacts": [
     {
@@ -178,6 +180,78 @@
           "time": "19:14",
           "kind": "text",
           "read": true
+        },
+        {
+          "id": "wx-zx-ch1-01",
+          "body": "到家了吗？",
+          "senderId": "zhuzhixin",
+          "time": "19:26",
+          "kind": "text",
+          "read": false,
+          "hidden": true
+        },
+        {
+          "id": "wx-zx-ch1-02",
+          "body": "今天降温了，记得穿外套。",
+          "senderId": "zhuzhixin",
+          "time": "19:26",
+          "kind": "text",
+          "read": false,
+          "hidden": true
+        },
+        {
+          "id": "wx-zx-ch1-03",
+          "body": "刚到家！学长怎么知道今天降温啦？",
+          "senderId": "owner",
+          "time": "19:27",
+          "kind": "text",
+          "read": false,
+          "hidden": true
+        },
+        {
+          "id": "wx-zx-ch1-04",
+          "body": "下班的时候看见天气预报了。",
+          "senderId": "zhuzhixin",
+          "time": "19:27",
+          "kind": "text",
+          "read": false,
+          "hidden": true
+        },
+        {
+          "id": "wx-zx-ch1-05",
+          "body": "好哦，我已经到家啦，不用担心！",
+          "senderId": "owner",
+          "time": "19:28",
+          "kind": "text",
+          "read": false,
+          "hidden": true
+        },
+        {
+          "id": "wx-zx-ch1-06",
+          "body": "嗯，早点吃饭。",
+          "senderId": "zhuzhixin",
+          "time": "19:28",
+          "kind": "text",
+          "read": false,
+          "hidden": true
+        },
+        {
+          "id": "wx-zx-ch1-07",
+          "body": "知道啦，学长也是！",
+          "senderId": "owner",
+          "time": "19:29",
+          "kind": "text",
+          "read": false,
+          "hidden": true
+        },
+        {
+          "id": "wx-zx-ch1-08",
+          "body": "好。",
+          "senderId": "zhuzhixin",
+          "time": "19:29",
+          "kind": "text",
+          "read": false,
+          "hidden": true
         }
       ]
     },
@@ -688,9 +762,483 @@
         },
         "sender": "权志龙"
       }
+    ],
+    "redbook": [
+      {
+        "id": "rb-01",
+        "title": "一个人住也要好好吃饭",
+        "body": "今天给自己做了份简单的健康餐。忙完一天，也要认真吃饭。",
+        "kind": "post",
+        "time": "今天 18:42",
+        "likes": 128,
+        "comments": [
+          "看起来好好吃！",
+          "求做法～"
+        ]
+      },
+      {
+        "id": "rb-02",
+        "title": "男生也可以拥有漂亮的房间",
+        "body": "一点点整理出来的卧室，喜欢这种干净舒服的感觉。",
+        "kind": "post",
+        "time": "昨天 22:16",
+        "likes": 86,
+        "comments": [
+          "好温馨",
+          "同款收纳求链接"
+        ]
+      },
+      {
+        "id": "rb-03",
+        "title": "新手钩织帽子教程",
+        "body": "最近在学钩织，慢慢来，第一顶帽子快完成啦。",
+        "kind": "post",
+        "time": "昨天 20:05",
+        "likes": 203,
+        "comments": [
+          "手好巧！"
+        ]
+      },
+      {
+        "id": "rb-04",
+        "title": "最近很喜欢的秋冬穿搭",
+        "body": "宽松外套和针织衫，降温天就该这样穿。",
+        "kind": "post",
+        "time": "前天 19:20",
+        "likes": 167,
+        "comments": [
+          "求外套牌子"
+        ]
+      },
+      {
+        "id": "rb-05",
+        "title": "一个人下班后的幸福感",
+        "body": "回家、洗澡、吃饭，再放一首喜欢的歌。",
+        "kind": "post",
+        "time": "周一 21:08",
+        "likes": 95,
+        "comments": [
+          "这才是生活呀"
+        ]
+      }
+    ],
+    "douyin": [
+      {
+        "id": "dy-01",
+        "title": "一个男生制作鸡胸肉沙拉",
+        "body": "简单的晚餐记录｜鸡胸肉、蔬菜和一点黑胡椒。",
+        "kind": "video",
+        "time": "今天 18:03",
+        "likes": 2400,
+        "comments": [
+          "想吃！"
+        ]
+      },
+      {
+        "id": "dy-02",
+        "title": "无畏契约精彩操作集锦",
+        "body": "游戏高光剪辑。",
+        "kind": "video",
+        "time": "今天 16:40",
+        "likes": 8900,
+        "comments": [
+          "这波太帅了"
+        ]
+      },
+      {
+        "id": "dy-03",
+        "title": "小狗今天也很开心",
+        "body": "一只摇着尾巴跑过来的小狗。",
+        "kind": "video",
+        "time": "昨天 22:31",
+        "likes": 12000,
+        "comments": [
+          "可爱晕了"
+        ]
+      },
+      {
+        "id": "dy-04",
+        "title": "新手钩织帽子",
+        "body": "从起针开始的钩织过程。",
+        "kind": "video",
+        "time": "昨天 20:18",
+        "likes": 1300,
+        "comments": [
+          "收藏了"
+        ]
+      },
+      {
+        "id": "dy-05",
+        "title": "情侣的搞笑日常",
+        "body": "普通又好笑的生活片段。",
+        "kind": "video",
+        "time": "昨天 18:55",
+        "likes": 5600,
+        "comments": [
+          "哈哈哈哈"
+        ]
+      },
+      {
+        "id": "dy-06",
+        "title": "城市夜景",
+        "body": "下班路上的晚霞和街灯。",
+        "kind": "video",
+        "time": "前天 19:10",
+        "likes": 3100,
+        "comments": [
+          "好漂亮"
+        ]
+      }
+    ],
+    "delivery": [
+      {
+        "id": "delivery-order-01",
+        "title": "香煎三文鱼藜麦饭",
+        "body": "已完成 · 健康轻食",
+        "kind": "order",
+        "time": "昨天 19:12",
+        "meta": {
+          "store": "轻食研究所",
+          "price": "¥38"
+        }
+      },
+      {
+        "id": "delivery-order-02",
+        "title": "烤蔬菜鸡胸肉",
+        "body": "已完成 · 工作日午餐",
+        "kind": "order",
+        "time": "前天 12:24",
+        "meta": {
+          "store": "日常餐桌",
+          "price": "¥29"
+        }
+      },
+      {
+        "id": "delivery-order-03",
+        "title": "牛油果鸡蛋三明治",
+        "body": "已完成 · 早餐",
+        "kind": "order",
+        "time": "周一 08:16",
+        "meta": {
+          "store": "早安厨房",
+          "price": "¥22"
+        }
+      }
+    ],
+    "maps": [
+      {
+        "id": "map-home",
+        "title": "家",
+        "body": "常用地点 · 虚构地址",
+        "kind": "event",
+        "time": "常用地点"
+      },
+      {
+        "id": "map-company",
+        "title": "公司",
+        "body": "常用地点 · 虚构地址",
+        "kind": "event",
+        "time": "常用地点"
+      },
+      {
+        "id": "map-cafe",
+        "title": "常去的咖啡店",
+        "body": "常用地点 · 虚构地址",
+        "kind": "event",
+        "time": "常用地点"
+      },
+      {
+        "id": "map-university",
+        "title": "大学",
+        "body": "常用地点 · 虚构地址",
+        "kind": "event",
+        "time": "常用地点"
+      }
+    ],
+    "safari": [
+      {
+        "id": "search-01",
+        "title": "鸡胸肉做法",
+        "body": "搜索历史 · 简单健康晚餐",
+        "kind": "event",
+        "time": "今天 18:10"
+      },
+      {
+        "id": "search-02",
+        "title": "钩织帽子教程",
+        "body": "搜索历史 · 新手入门",
+        "kind": "event",
+        "time": "昨天 21:12"
+      },
+      {
+        "id": "search-03",
+        "title": "男生怎么追男生",
+        "body": "搜索历史",
+        "kind": "event",
+        "time": "昨天 00:42"
+      },
+      {
+        "id": "search-04",
+        "title": "无畏契约新手教程",
+        "body": "搜索历史",
+        "kind": "event",
+        "time": "前天 20:33"
+      }
     ]
   },
-  "variables": {},
-  "events": [],
-  "tests": []
+  "variables": {
+    "chapter_1_complete": false,
+    "husband_delete_attempt": false
+  },
+  "events": [
+    {
+      "id": "chapter1-visited-1",
+      "label": "探索wechat与photos",
+      "type": "condition",
+      "event": "openApp",
+      "conditions": [
+        {
+          "key": "visited:wechat",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "visited:photos",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "chapter1-arrival"
+      ],
+      "once": true
+    },
+    {
+      "id": "chapter1-visited-2",
+      "label": "探索wechat与redbook",
+      "type": "condition",
+      "event": "openApp",
+      "conditions": [
+        {
+          "key": "visited:wechat",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "visited:redbook",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "chapter1-arrival"
+      ],
+      "once": true
+    },
+    {
+      "id": "chapter1-visited-3",
+      "label": "探索wechat与douyin",
+      "type": "condition",
+      "event": "openApp",
+      "conditions": [
+        {
+          "key": "visited:wechat",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "visited:douyin",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "chapter1-arrival"
+      ],
+      "once": true
+    },
+    {
+      "id": "chapter1-visited-4",
+      "label": "探索photos与redbook",
+      "type": "condition",
+      "event": "openApp",
+      "conditions": [
+        {
+          "key": "visited:photos",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "visited:redbook",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "chapter1-arrival"
+      ],
+      "once": true
+    },
+    {
+      "id": "chapter1-visited-5",
+      "label": "探索photos与douyin",
+      "type": "condition",
+      "event": "openApp",
+      "conditions": [
+        {
+          "key": "visited:photos",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "visited:douyin",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "chapter1-arrival"
+      ],
+      "once": true
+    },
+    {
+      "id": "chapter1-visited-6",
+      "label": "探索redbook与douyin",
+      "type": "condition",
+      "event": "openApp",
+      "conditions": [
+        {
+          "key": "visited:redbook",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "visited:douyin",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "chapter1-arrival"
+      ],
+      "once": true
+    },
+    {
+      "id": "chapter1-arrival",
+      "label": "朱志鑫发来消息",
+      "type": "action",
+      "actions": [
+        {
+          "type": "time",
+          "key": "",
+          "value": "19:26"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "朱志鑫：到家了吗？今天降温了，记得穿外套。"
+        },
+        {
+          "type": "unlock",
+          "key": "wx-zx-ch1-01",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "wx-zx-ch1-02",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "wx-zx-ch1-03",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "wx-zx-ch1-04",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "wx-zx-ch1-05",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "wx-zx-ch1-06",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "wx-zx-ch1-07",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "wx-zx-ch1-08",
+          "value": true
+        },
+        {
+          "type": "variable",
+          "key": "chapter_1_complete",
+          "value": true
+        }
+      ],
+      "next": [
+        "chapter1-ending"
+      ],
+      "once": true
+    },
+    {
+      "id": "chapter1-ending",
+      "label": "第一章结束",
+      "type": "ending",
+      "actions": [
+        {
+          "type": "ending",
+          "key": "",
+          "value": "第一章完成：晚上七点二十六分"
+        }
+      ],
+      "once": true
+    }
+  ],
+  "tests": [
+    {
+      "name": "chapter1-after-wechat-and-album",
+      "steps": [
+        {
+          "event": "openApp",
+          "target": "wechat"
+        },
+        {
+          "event": "openApp",
+          "target": "photos"
+        }
+      ],
+      "ending": "第一章完成：晚上七点二十六分",
+      "expectUnlocked": [
+        "wx-zx-ch1-01",
+        "wx-zx-ch1-02",
+        "wx-zx-ch1-03",
+        "wx-zx-ch1-04",
+        "wx-zx-ch1-05",
+        "wx-zx-ch1-06",
+        "wx-zx-ch1-07",
+        "wx-zx-ch1-08"
+      ]
+    }
+  ]
 }
