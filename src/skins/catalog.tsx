@@ -57,3 +57,19 @@ export const catalogSkins = {
   taobao: skin(commerce, "TaobaoSkin"),
   delivery: skin(commerce, "DeliverySkin"),
 };
+
+/**
+ * Warm the shared app-skin chunks before the player opens an app.
+ * This avoids racing a slow mobile connection against the launcher transition.
+ */
+export function preloadCatalogSkins() {
+  return Promise.allSettled([
+    system(),
+    messaging(),
+    social(),
+    media(),
+    commerce(),
+    mymy(),
+    import("./ThreadsReference"),
+  ]);
+}
