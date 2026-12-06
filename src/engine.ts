@@ -39,6 +39,10 @@ function apply(a: Action, s: Runtime, w: Work) {
       break;
     case "unlock":
       if (!s.unlocked.includes(a.key)) s.unlocked.push(a.key);
+      if (a.key.startsWith("wx-zx-ch1-")) {
+        s.messageTimes ??= {};
+        s.messageTimes[a.key] = s.time;
+      }
       break;
     case "hide":
       if (!s.hidden.includes(a.key)) s.hidden.push(a.key);
