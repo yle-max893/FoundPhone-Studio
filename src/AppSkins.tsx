@@ -50,6 +50,7 @@ export type SkinProps = {
   onThread: (s: string) => void;
   onCompose?: (thread: string, media?: string) => void;
   scriptedComposeEnabled?: boolean;
+  readIds?: string[];
 };
 function Avatar({
   name,
@@ -433,15 +434,15 @@ export function WeChatSkin(p: SkinProps) {
                       onClick={() => {
                         setReadThreads((v) => (v.includes(t) ? v : [...v, t]));
                         p.onThread(t);
-                        p.onRead(t);
+                        list.filter((i) => !i.read).forEach((i) => p.onRead(i.id));
                       }}
                     >
                       <span className="wx-chat-avatar">
                         <Avatar name={t} src={contactAvatar} />
                         {p.thread !== t &&
-                          list.some((i) => !i.read) && (
+                          list.some((i) => !i.read && !p.readIds?.includes(i.id)) && (
                             <b className="wx-unread">
-                              {list.filter((i) => !i.read).length}
+                              {list.filter((i) => !i.read && !p.readIds?.includes(i.id)).length}
                             </b>
                           )}
                       </span>
