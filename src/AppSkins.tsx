@@ -61,7 +61,7 @@ function Avatar({
   return (
     <span className={`skin-avatar ${round ? "round" : ""} ${name === "老公" ? "avatar-black" : ""}`} style={name === "老公" ? { backgroundColor: "#000000", color: "#000000", border: "0" } : undefined}>
       {name === "老公" ? null : safeMedia(src)?.startsWith("data:image/") ? (
-        <img src={safeMedia(src)} alt="" />
+        <img src={safeMedia(src)} alt="" loading="eager" decoding="async" />
       ) : (
         name.slice(0, 1)
       )}
