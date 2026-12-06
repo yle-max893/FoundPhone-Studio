@@ -134,7 +134,10 @@ function MessageList({
             onClick={() => (creator ? onItem(i) : onRead(i.id))}
           >
             {["image", "audio", "video"].includes(i.kind) ? (
-              <ItemMedia item={i} />
+              i.id === "event-jiaxin-screenshot" && i.media ? (
+                <img src={i.media} alt="聊天截图"
+                  style={{ display: "block", width: 160, maxWidth: "100%", height: "auto", border: 0, outline: 0, boxShadow: "none", borderRadius: 4 }} />
+              ) : <ItemMedia item={i} />
             ) : i.kind === "transfer" ? (
               <div className="skin-transfer">
                 ¥ {i.body}
@@ -189,6 +192,37 @@ export function WeChatSkin(p: SkinProps) {
     [menu, setMenu] = useState(false),
     [searchOpen, setSearchOpen] = useState(false),
     [utility, setUtility] = useState("");
+  const [screenshotPreviewVisible, setScreenshotPreviewVisible] = useState(false);
+  const lastPreviewImage = useRef("");
+  useEffect(() => {
+    const image = typeof p.ui?.screenshotDraft === "string" ? p.ui.screenshotDraft : "";
+    if (!image || image === lastPreviewImage.current) return;
+    lastPreviewImage.current = image;
+    setScreenshotPreviewVisible(true);
+    const AudioContextClass = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (AudioContextClass) {
+      try {
+        const audio = new AudioContextClass();
+        const oscillator = audio.createOscillator();
+        const gain = audio.createGain();
+        oscillator.type = "triangle";
+        oscillator.frequency.setValueAtTime(1750, audio.currentTime);
+        oscillator.frequency.exponentialRampToValueAtTime(720, audio.currentTime + 0.11);
+        gain.gain.setValueAtTime(0.0001, audio.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.16, audio.currentTime + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.15);
+        oscillator.connect(gain);
+        gain.connect(audio.destination);
+        oscillator.start();
+        oscillator.stop(audio.currentTime + 0.16);
+        window.setTimeout(() => void audio.close(), 250);
+      } catch {
+        // Keep the visual shutter feedback if audio is unavailable.
+      }
+    }
+    const timer = window.setTimeout(() => setScreenshotPreviewVisible(false), 1700);
+    return () => window.clearTimeout(timer);
+  }, [p.ui?.screenshotDraft]);
   const [, setReadThreads] = useSkinState<string[]>(
     p,
     "readThreads",
@@ -250,6 +284,24 @@ export function WeChatSkin(p: SkinProps) {
       data-moments={moments}
       data-utility={!!utility}
     >
+      {screenshotPreviewVisible && typeof p.ui?.screenshotDraft === "string" && !!p.ui.screenshotDraft && (
+        <div
+          role="status"
+          aria-live="polite"
+          style={{
+            position: "absolute", zIndex: 80, top: "50%", left: "50%",
+            transform: "translate(-50%, -50%)", width: 220, padding: 14,
+            borderRadius: 16, background: "rgba(28,28,30,.94)", color: "#fff",
+            boxShadow: "0 12px 36px rgba(0,0,0,.32)", textAlign: "center",
+            pointerEvents: "none",
+          }}
+        >
+          <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 9 }}>截屏成功</div>
+          <img src={p.ui.screenshotDraft} alt="刚刚截取的聊天截图"
+            style={{ display: "block", width: 112, height: 142, objectFit: "cover", margin: "0 auto 9px", borderRadius: 5, border: 0, boxShadow: "none" }} />
+          <div style={{ fontSize: 11, opacity: .78 }}>屏幕快照已保存</div>
+        </div>
+      )}
       <div className="app-nav wx-nav">
         <button
           aria-label={utility || p.thread || moments ? "返回" : "收藏"}
