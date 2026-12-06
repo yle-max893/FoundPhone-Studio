@@ -262,8 +262,10 @@ function PhoneRuntime({
     if (creator || !ready) return;
     const interval = setInterval(() => {
       const previous = runtimeRef.current;
-      const advanced = advance(work, previous, 1000);
+      let advanced = advance(work, previous, 1000);
       const clock = getBeijingClock();
+      if (clock.time !== previous.time) advanced = dispatch(work, advanced, "time", clock.time);
+      if (clock.date !== previous.date) advanced = dispatch(work, advanced, "date", clock.date);
       const next = { ...advanced, date: clock.date, time: clock.time, clockRemainderMs: 0 };
       runtimeRef.current = next;
       const changed =
