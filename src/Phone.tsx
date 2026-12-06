@@ -528,9 +528,69 @@ function PhoneRuntime({
                   creator={creator}
                   state={s}
                   onRead={(id) => event("read", id)}
-                  onCompose={(thread) => {
-                    if (app === "wechat" && thread === "佳鑫宝贝")
-                      event("compose", thread);
+                  onCompose={(thread, media) => {
+                    if (app !== "wechat" || thread !== "佳鑫宝贝") return;
+                    const current = structuredClone(runtimeRef.current);
+                    const now = current.time;
+                    const addMessage = (id: string, sender: string, body: string, outgoing: boolean, kind: "text" | "image" = "text", mediaValue = "") => ({
+                      id, title: "佳鑫宝贝", body, richText: "", meta: {},
+                      time: (current.date ?? work.phone.date ?? "2026-09-01") + " " + now,
+                      sender,
+                      avatar: work.data.wechat?.find((item) => item.sender === sender)?.avatar ?? "",
+                      kind, media: mediaValue, hidden: false, unlock: "", password: "",
+                      folder: "", favorite: false, outgoing, read: false, likes: 0, comments: [],
+                    });
+                    if (media) {
+                      current.messages.wechat = [
+                        ...(current.messages.wechat ?? []),
+                        addMessage("event-jiaxin-screenshot", work.phone.owner, "聊天截图", true, "image", media),
+                      ];
+                      current.ui = { ...current.ui, wechat: { ...current.ui?.wechat, screenshotDraft: "" } };
+                      current.variables.husband_screenshot_sent = true;
+                    } else if (current.variables.jiaxin_report_sent !== true) {
+                      current.messages.wechat = [
+                        ...(current.messages.wechat ?? []),
+                        addMessage("event-jiaxin-report", work.phone.owner, "夹心，我手机里突然出现了一个莫名其妙的账号，一直发奇怪的信息", true),
+                        addMessage("event-jiaxin-reply-01", "佳鑫宝贝", "？", false),
+                        addMessage("event-jiaxin-reply-02", "佳鑫宝贝", "啥，你发过来看看", false),
+                      ];
+                      current.variables.jiaxin_report_sent = true;
+                    }
+                    update(current);
+                  }}
+                  onThreadChange={(thread) => {
+                    if (app !== "wechat" || thread !== "老公") return;
+                    const current = runtimeRef.current;
+                    if (current.variables.jiaxin_report_sent !== true || current.variables.husband_screenshot_ready === true) return;
+                    const messages = work.data.wechat?.filter((item) => item.id.startsWith("wx-husband-") && Number(item.id.slice(-2)) <= husbandMessagesShown) ?? [];
+                    const canvas = document.createElement("canvas");
+                    canvas.width = 720; canvas.height = 920;
+                    const ctx = canvas.getContext("2d");
+                    if (!ctx) return;
+                    ctx.fillStyle = "#ededed"; ctx.fillRect(0, 0, 720, 920);
+                    ctx.fillStyle = "#202020"; ctx.fillRect(0, 0, 720, 112);
+                    ctx.fillStyle = "#ffffff"; ctx.font = "bold 30px sans-serif"; ctx.fillText("老公", 320, 70);
+                    ctx.font = "24px sans-serif";
+                    let y = 160;
+                    messages.forEach((item) => {
+                      const lines: string[] = []; let line = "";
+                      item.body.split("").forEach((char) => {
+                        if (ctx.measureText(line + char).width > 500) { lines.push(line); line = char; }
+                        else line += char;
+                      });
+                      if (line) lines.push(line);
+                      const h = Math.max(64, lines.length * 34 + 28);
+                      ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.roundRect(100, y, 540, h, 12); ctx.fill();
+                      ctx.fillStyle = "#222222";
+                      lines.forEach((lineText, index) => ctx.fillText(lineText, 125, y + 42 + index * 34));
+                      y += h + 24;
+                    });
+                    const screenshot = canvas.toDataURL("image/png");
+                    update({
+                      ...current,
+                      variables: { ...current.variables, husband_screenshot_ready: true },
+                      ui: { ...current.ui, wechat: { ...current.ui?.wechat, screenshotDraft: screenshot } },
+                    });
                   }}
                   scriptedComposeEnabled={
                     app === "wechat" &&
@@ -967,6 +1027,7 @@ function AppContent({
   onSettings,
   onUi,
   onCompose,
+  onThreadChange,
   scriptedComposeEnabled,
   work,
 }: {
@@ -981,7 +1042,8 @@ function AppContent({
   onBack: () => void;
   onSettings?: () => void;
   onUi?: (key: string, value: UiValue) => void;
-  onCompose?: (thread: string) => void;
+  onCompose?: (thread: string, media?: string) => void;
+  onThreadChange?: (thread: string) => void;
   scriptedComposeEnabled?: boolean;
   work: Work;
 }) {
@@ -1111,8 +1173,9 @@ function AppContent({
               onAdd={onAdd}
               onBack={onBack}
               thread={thread}
-              onThread={setThread}
+              onThread={(next) => { setThread(next); onThreadChange?.(next); }}
               onCompose={onCompose}
+              readIds={state.read}
               scriptedComposeEnabled={scriptedComposeEnabled}
             />
           </Suspense>
