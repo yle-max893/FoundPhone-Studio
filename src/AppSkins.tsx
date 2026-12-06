@@ -61,7 +61,7 @@ function Avatar({
   return (
     <span className={`skin-avatar ${round ? "round" : ""} ${name === "老公" ? "avatar-black" : ""}`} style={name === "老公" ? { backgroundColor: "#000000", color: "#000000", border: "0" } : undefined}>
       {name === "老公" ? null : safeMedia(src)?.startsWith("data:image/") ? (
-        <img src={safeMedia(src)} alt="" loading="eager" decoding="async" />
+        <img src={safeMedia(src)} alt="" loading="eager" decoding="async" style={{ width: "100%", height: "100%", display: "block", objectFit: "cover", borderRadius: "inherit" }} />
       ) : (
         name.slice(0, 1)
       )}
@@ -105,6 +105,7 @@ function MessageList({
   onRead,
   whatsapp = false,
   messageTimes,
+  virtualTime,
 }: {
   items: Item[];
   creator: boolean;
@@ -112,11 +113,12 @@ function MessageList({
   onRead: (id: string) => void;
   whatsapp?: boolean;
   messageTimes?: Record<string, string>;
+  virtualTime?: string;
 }) {
-  const shownTime = (item: Item) => messageTimes?.[item.id] ?? item.time.slice(-5);
+  const shownTime = (item: Item) => virtualTime || messageTimes?.[item.id] || item.time.slice(-5);
   return (
     <div className={`skin-messages ${whatsapp ? "wa-wallpaper" : ""}`}>
-      <div className="skin-date">{items[0] ? messageTimes?.[items[0].id] ?? items[0].time.slice(0, 10) : ""}</div>
+      <div className="skin-date">{items[0] ? (virtualTime ? "今天" : messageTimes?.[items[0].id] ?? items[0].time.slice(0, 10)) : ""}</div>
       {items.map((i) => (
         <div
           key={i.id}
@@ -298,6 +300,7 @@ export function WeChatSkin(p: SkinProps) {
           <MessageList
             items={p.items.filter((i) => i.title === p.thread)}
             messageTimes={p.messageTimes}
+            virtualTime={p.virtualTime}
             creator={p.creator}
             onItem={p.onItem}
             onRead={p.onRead}
@@ -385,7 +388,7 @@ export function WeChatSkin(p: SkinProps) {
                         <strong>{t}</strong>
                         <p>{last.body}</p>
                       </div>
-                      <time>{p.messageTimes?.[last.id] ?? last.time.slice(-5)}</time>
+                      <time>{p.virtualTime || p.messageTimes?.[last.id] || last.time.slice(-5)}</time>
                     </button>
                   );
                 })}
