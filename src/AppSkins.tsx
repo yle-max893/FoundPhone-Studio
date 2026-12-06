@@ -107,7 +107,6 @@ function MessageList({
   onRead,
   whatsapp = false,
   messageTimes,
-  virtualTime,
 }: {
   items: Item[];
   creator: boolean;
