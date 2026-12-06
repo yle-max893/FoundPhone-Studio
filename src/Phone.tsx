@@ -235,14 +235,17 @@ function PhoneRuntime({
       .get(work.id)
       .then((saved) => {
         if (!active) return;
+        const clock = getBeijingClock();
+        let loaded: Runtime;
         if (saved && saved.state.revision === work.updatedAt) {
-          const clock = getBeijingClock();
-          setOwn({ ...saved.state, date: clock.date, time: clock.time, clockRemainderMs: 0 });
-        }
-        else {
-          setOwn(dispatch(work, initialRuntime(work), "start"));
+          loaded = saved.state;
+        } else {
+          loaded = dispatch(work, initialRuntime(work), "start");
           if (saved) setLoadError("作品已更新，已开始新的进度。");
         }
+        if (clock.time !== loaded.time) loaded = dispatch(work, loaded, "time", clock.time);
+        if (clock.date !== loaded.date) loaded = dispatch(work, loaded, "date", clock.date);
+        setOwn({ ...loaded, date: clock.date, time: clock.time, clockRemainderMs: 0 });
         setReady(true);
       })
       .catch(() => {
