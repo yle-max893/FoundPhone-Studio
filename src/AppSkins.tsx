@@ -48,7 +48,7 @@ export type SkinProps = {
   onBack: () => void;
   thread: string;
   onThread: (s: string) => void;
-  onCompose?: (thread: string) => void;
+  onCompose?: (thread: string, media?: string) => void;
   scriptedComposeEnabled?: boolean;
 };
 function Avatar({
@@ -159,19 +159,25 @@ function Compose({
   wa = false,
   onPress,
   displayText,
+  onSend,
+  sendEnabled = false,
+  displayMedia = "",
 }: {
   creator: boolean;
   onAdd: () => void;
   wa?: boolean;
   onPress?: () => boolean;
   displayText?: string;
+  onSend?: () => void;
+  sendEnabled?: boolean;
+  displayMedia?: string;
 }) {
   return (
     <div className={`skin-compose ${wa ? "wa-compose" : ""}`}>
       {wa ? <Plus size={20} /> : <Mic size={20} />}
-      <NativeComposer creator={creator} onAdd={onAdd} onPress={onPress} displayText={displayText} />
-      <Smile size={21} />
-      {wa ? <Mic size={20} /> : <Plus size={22} />}
+      <NativeComposer creator={creator} onAdd={onAdd} onPress={onPress} displayText={displayText || (displayMedia ? "截图已准备好" : "")} />
+      {displayMedia && <img src={displayMedia} alt="待发送的聊天截图" style={{ width: 42, height: 42, objectFit: "cover", borderRadius: 5 }} />}
+      {sendEnabled ? <button type="button" aria-label="发送" className="wx-send-button" onClick={onSend}><Send size={19} /></button> : <><Smile size={21} />{wa ? <Mic size={20} /> : <Plus size={22} />}</> }
     </div>
   );
 }
@@ -189,6 +195,7 @@ export function WeChatSkin(p: SkinProps) {
   );
   const [scriptedDraft, setScriptedDraft] = useState("");
   const [scriptedTyping, setScriptedTyping] = useState(false);
+  const [scriptedReady, setScriptedReady] = useState(false);
   const composeCallback = useRef(p.onCompose);
   composeCallback.current = p.onCompose;
   const scriptedText = "夹心，我手机里突然出现了一个莫名其妙的账号，一直发奇怪的信息";
@@ -201,8 +208,7 @@ export function WeChatSkin(p: SkinProps) {
       if (index >= scriptedText.length) {
         window.clearInterval(timer);
         window.setTimeout(() => {
-          composeCallback.current?.("佳鑫宝贝");
-          setScriptedDraft("");
+          setScriptedReady(true);
           setScriptedTyping(false);
         }, 450);
       }
@@ -213,7 +219,8 @@ export function WeChatSkin(p: SkinProps) {
     if (
       p.thread === "佳鑫宝贝" &&
       p.scriptedComposeEnabled &&
-      !scriptedTyping
+      !scriptedTyping &&
+      !scriptedReady
     ) {
       setScriptedDraft("");
       setScriptedTyping(true);
@@ -348,6 +355,17 @@ export function WeChatSkin(p: SkinProps) {
             onAdd={p.onAdd}
             onPress={handleComposePress}
             displayText={scriptedDraft}
+            displayMedia={p.thread === "佳鑫宝贝" && typeof p.ui?.screenshotDraft === "string" ? p.ui.screenshotDraft : ""}
+            sendEnabled={p.thread === "佳鑫宝贝" && (scriptedReady || (typeof p.ui?.screenshotDraft === "string" && !!p.ui.screenshotDraft))}
+            onSend={() => {
+              if (typeof p.ui?.screenshotDraft === "string" && p.ui.screenshotDraft) {
+                composeCallback.current?.("佳鑫宝贝", p.ui.screenshotDraft);
+              } else if (scriptedReady) {
+                composeCallback.current?.("佳鑫宝贝");
+                setScriptedDraft("");
+                setScriptedReady(false);
+              }
+            }}
           />
         </>
       ) : moments ? (
@@ -420,7 +438,7 @@ export function WeChatSkin(p: SkinProps) {
                     >
                       <span className="wx-chat-avatar">
                         <Avatar name={t} src={contactAvatar} />
-                        {!readThreads.includes(t) &&
+                        {p.thread !== t &&
                           list.some((i) => !i.read) && (
                             <b className="wx-unread">
                               {list.filter((i) => !i.read).length}
