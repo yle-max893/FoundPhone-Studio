@@ -3,7 +3,7 @@
   "id": "su-xinhao-found-phone",
   "title": "《苏新皓的手机-01》",
   "description": "虚构的爱情向捡手机互动故事。当前版本呈现苏新皓手机尚未触发剧情时的日常初始状态。",
-  "revision": 8,
+  "revision": 9,
   "phone": {
     "owner": "苏新皓",
     "date": "2026-11-17",
@@ -1085,7 +1085,6 @@
     ]
   },
   "variables": {
-    "chapter_1_complete": false,
     "husband_delete_attempt": false
   },
   "events": [
@@ -1239,11 +1238,6 @@
       "type": "action",
       "actions": [
         {
-          "type": "time",
-          "key": "",
-          "value": "19:26"
-        },
-        {
           "type": "notification",
           "key": "",
           "value": "朱志鑫：到家了吗？今天降温了，记得穿外套。"
@@ -1287,29 +1281,9 @@
           "type": "unlock",
           "key": "wx-zx-ch1-08",
           "value": true
-        },
-        {
-          "type": "variable",
-          "key": "chapter_1_complete",
-          "value": true
         }
       ],
-      "next": [
-        "chapter1-ending"
-      ],
-      "once": true
-    },
-    {
-      "id": "chapter1-ending",
-      "label": "第一章结束",
-      "type": "ending",
-      "actions": [
-        {
-          "type": "ending",
-          "key": "",
-          "value": "第一章完成：晚上七点二十六分"
-        }
-      ],
+      "next": [],
       "once": true
     }
   ],
