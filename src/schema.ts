@@ -166,18 +166,8 @@ export function initialRuntime(w: Work): Runtime {
     minute: "2-digit",
     hourCycle: "h23",
   }).format(new Date());
-  const nowMatch = nowText.match(/^(\\d{2}):(\\d{2})$/);
-  const husbandMessages = (w.data.wechat ?? []).filter((item) => item.title === "老公");
-  const lastHusbandTime = husbandMessages.at(-1)?.time.slice(-5).match(/^(\\d{1,2}):(\\d{2})$/);
-  if (nowMatch && lastHusbandTime) {
-    const nowMinutes = Number(nowMatch[1]) * 60 + Number(nowMatch[2]);
-    const lastMinutes = Number(lastHusbandTime[1]) * 60 + Number(lastHusbandTime[2]);
-    for (const item of husbandMessages) {
-      const match = item.time.slice(-5).match(/^(\\d{1,2}):(\\d{2})$/);
-      if (!match) continue;
-      const minutes = (nowMinutes + Number(match[1]) * 60 + Number(match[2]) - lastMinutes + 1440) % 1440;
-      messageTimes[item.id] = String(Math.floor(minutes / 60)).padStart(2, "0") + ":" + String(minutes % 60).padStart(2, "0");
-    }
+  for (const item of w.data.wechat ?? []) {
+    if (item.title === "老公") messageTimes[item.id] = nowText;
   }
   return {
     date: w.phone.date,
