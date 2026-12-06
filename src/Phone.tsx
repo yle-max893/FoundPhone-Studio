@@ -173,6 +173,11 @@ function PhoneRuntime({
   const [recent, setRecent] = useState<string[]>([]);
   const appSnapshots = useRef(new Map<string, HTMLElement>());
   const [banner, setBanner] = useState("");
+  const [husbandMessagesShown, setHusbandMessagesShown] = useState(0);
+  const husbandSequenceStarted = useRef(false);
+  const husbandSequenceTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const husbandMessageTimer = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
+  const husbandCountRef = useRef(0);
   const noticesSeen = useRef(0);
   const [contextApp, setContextApp] = useState("");
   const [deviceScale, setDeviceScale] = useState(0.84);
@@ -324,11 +329,34 @@ function PhoneRuntime({
       setLocked(false);
       setPinOpen(false);
       event("password", pin);
+      if (!creator && !husbandSequenceStarted.current) {
+        husbandSequenceStarted.current = true;
+        husbandSequenceTimer.current = setTimeout(() => {
+          husbandCountRef.current = 1;
+          setHusbandMessagesShown(1);
+          setBanner("老公：宝宝，在干嘛呢？");
+          husbandMessageTimer.current = setInterval(() => {
+            const next = husbandCountRef.current + 1;
+            husbandCountRef.current = next;
+            setHusbandMessagesShown(next);
+            const message = work.data.wechat?.find((item) => item.id === "wx-husband-0" + next);
+            if (message) setBanner("老公：" + message.body);
+            if (next >= 7 && husbandMessageTimer.current) {
+              clearInterval(husbandMessageTimer.current);
+              husbandMessageTimer.current = undefined;
+            }
+          }, 2200);
+        }, 60000);
+      }
     } else {
       setPinError("密码不正确");
       setPinOpen(true);
     }
   };
+  useEffect(() => () => {
+    if (husbandSequenceTimer.current) clearTimeout(husbandSequenceTimer.current);
+    if (husbandMessageTimer.current) clearInterval(husbandMessageTimer.current);
+  }, []);
   useEffect(() => {
     if (app && !work.apps.some((a) => a.id === app && a.installed)) setApp("");
   }, [app, work.apps]);
@@ -492,7 +520,11 @@ function PhoneRuntime({
                   items={[
                     ...(work.data[app] ?? []),
                     ...(s.messages[app] ?? []),
-                  ]}
+                  ].filter((item) =>
+                    app !== "wechat" ||
+                    !item.id.startsWith("wx-husband-") ||
+                    Number(item.id.slice(-2)) <= husbandMessagesShown
+                  )}
                   creator={creator}
                   state={s}
                   onRead={(id) => event("read", id)}
@@ -502,7 +534,7 @@ function PhoneRuntime({
                   }}
                   scriptedComposeEnabled={
                     app === "wechat" &&
-                    s.unlocked.includes("wx-husband-07") &&
+                    husbandMessagesShown >= 7 &&
                     s.variables.jiaxin_report_sent !== true
                   }
                   onEdit={(item) => onEdit?.(app, item)}
