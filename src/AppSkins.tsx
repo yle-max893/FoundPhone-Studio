@@ -115,10 +115,10 @@ function MessageList({
   messageTimes?: Record<string, string>;
   virtualTime?: string;
 }) {
-  const shownTime = (item: Item) => virtualTime || messageTimes?.[item.id] || item.time.slice(-5);
+  const shownTime = (item: Item) => messageTimes?.[item.id] || item.time.slice(-5);
   return (
     <div className={`skin-messages ${whatsapp ? "wa-wallpaper" : ""}`}>
-      <div className="skin-date">{items[0] ? (virtualTime ? "今天" : messageTimes?.[items[0].id] ?? items[0].time.slice(0, 10)) : ""}</div>
+      <div className="skin-date">{items.some((item) => messageTimes?.[item.id] && messageTimes[item.id] !== "昨天") ? "今天" : items.length ? "昨天" : ""}</div>
       {items.map((i) => (
         <div
           key={i.id}
@@ -388,7 +388,7 @@ export function WeChatSkin(p: SkinProps) {
                         <strong>{t}</strong>
                         <p>{last.body}</p>
                       </div>
-                      <time>{p.virtualTime || p.messageTimes?.[last.id] || last.time.slice(-5)}</time>
+                      <time>{p.messageTimes?.[last.id] || last.time.slice(-5)}</time>
                     </button>
                   );
                 })}
