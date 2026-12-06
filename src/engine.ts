@@ -70,18 +70,25 @@ function apply(a: Action, s: Runtime, w: Work) {
       if (!s.choices.some((c) => c.target === a.key))
         s.choices.push({ label: String(a.value), target: a.key });
       break;
-    case "message":
-      s.messages[a.key] = [
-        ...(s.messages[a.key] ?? []),
+    case "message": {
+      const [app, title] = a.key.split("|");
+      const current = s.messages[app] ?? [];
+      s.messages[app] = [
+        ...current,
         makeItem({
-          id: `event-${a.key}-${s.completed.length}-${s.messages[a.key]?.length ?? 0}`,
-          title: "新消息",
+          id: `event-${app}-${s.completed.length}-${current.length}`,
+          title: title || "新消息",
           sender: w.phone.owner,
           body: String(a.value),
           time: `${s.date ?? "2026-09-01"} ${s.time}`,
+          kind: a.kind ?? "text",
+          media: a.media ?? "",
+          outgoing: true,
+          avatar: w.data[app]?.find((item) => item.sender === w.phone.owner)?.avatar ?? "",
         }),
       ];
       break;
+    }
   }
 }
 function runQueue(
