@@ -24,7 +24,7 @@ import {
 } from "./DeviceSystem";
 import { AppArtwork, hasNativeArtwork } from "./AppArtwork";
 import { getFields } from "./fields";
-import { catalogSkins } from "./skins/catalog";
+import { catalogSkins, preloadCatalogSkins } from "./skins/catalog";
 import "./skins/skins.css";
 import "./ios18.css";
 import "./device-system.css";
@@ -172,6 +172,9 @@ function PhoneRuntime({
   const [keyboard, setKeyboard] = useState(false);
   const [recent, setRecent] = useState<string[]>([]);
   const appSnapshots = useRef(new Map<string, HTMLElement>());
+  useEffect(() => {
+    void preloadCatalogSkins();
+  }, []);
   const [banner, setBanner] = useState("");
   const [husbandMessagesShown, setHusbandMessagesShown] = useState(0);
   const husbandSequenceStarted = useRef(false);
