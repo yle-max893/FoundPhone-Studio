@@ -178,7 +178,7 @@ function Compose({
       {wa ? <Plus size={20} /> : <Mic size={20} />}
       <NativeComposer creator={creator} onAdd={onAdd} onPress={onPress} displayText={displayText || (displayMedia ? "截图已准备好" : "")} />
       {displayMedia && <img src={displayMedia} alt="待发送的聊天截图" style={{ width: 42, height: 42, objectFit: "cover", borderRadius: 5 }} />}
-      {sendEnabled ? <button type="button" aria-label="发送" className="wx-send-button" onClick={onSend}><Send size={19} /></button> : <><Smile size={21} />{wa ? <Mic size={20} /> : <Plus size={22} />}</> }
+      {sendEnabled ? <button type="button" aria-label="发送" className="wx-send-button" style={{ border: 0, borderRadius: 6, padding: "7px 10px", background: "#07c160", color: "#fff", display: "inline-flex", alignItems: "center" }} onClick={onSend}><Send size={19} /></button> : <><Smile size={21} />{wa ? <Mic size={20} /> : <Plus size={22} />}</> }
     </div>
   );
 }
@@ -189,7 +189,7 @@ export function WeChatSkin(p: SkinProps) {
     [menu, setMenu] = useState(false),
     [searchOpen, setSearchOpen] = useState(false),
     [utility, setUtility] = useState("");
-  const [readThreads, setReadThreads] = useSkinState<string[]>(
+  const [, setReadThreads] = useSkinState<string[]>(
     p,
     "readThreads",
     [],
