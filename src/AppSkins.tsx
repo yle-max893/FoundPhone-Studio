@@ -1,6 +1,6 @@
 import { NativeComposer } from "./DeviceSystem";
 import { useSkinState } from "./skinState";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ChevronLeft,
   Plus,
@@ -48,6 +48,8 @@ export type SkinProps = {
   onBack: () => void;
   thread: string;
   onThread: (s: string) => void;
+  onCompose?: (thread: string) => void;
+  scriptedComposeEnabled?: boolean;
 };
 function Avatar({
   name,
@@ -156,16 +158,19 @@ function Compose({
   creator,
   onAdd,
   wa = false,
+  onPress,
+  displayText,
 }: {
   creator: boolean;
   onAdd: () => void;
   wa?: boolean;
+  onPress?: () => boolean;
+  displayText?: string;
 }) {
   return (
     <div className={`skin-compose ${wa ? "wa-compose" : ""}`}>
       {wa ? <Plus size={20} /> : <Mic size={20} />}
-      <NativeComposer creator={creator} onAdd={onAdd} />
-
+      <NativeComposer creator={creator} onAdd={onAdd} onPress={onPress} displayText={displayText} />
       <Smile size={21} />
       {wa ? <Mic size={20} /> : <Plus size={22} />}
     </div>
@@ -183,6 +188,40 @@ export function WeChatSkin(p: SkinProps) {
     "readThreads",
     [],
   );
+  const [scriptedDraft, setScriptedDraft] = useState("");
+  const [scriptedTyping, setScriptedTyping] = useState(false);
+  const composeCallback = useRef(p.onCompose);
+  composeCallback.current = p.onCompose;
+  const scriptedText = "夹心，我手机里突然出现了一个莫名其妙的账号，一直发奇怪的信息";
+  useEffect(() => {
+    if (!scriptedTyping) return;
+    let index = 0;
+    const timer = window.setInterval(() => {
+      index += 1;
+      setScriptedDraft(scriptedText.slice(0, index));
+      if (index >= scriptedText.length) {
+        window.clearInterval(timer);
+        window.setTimeout(() => {
+          composeCallback.current?.("佳鑫宝贝");
+          setScriptedDraft("");
+          setScriptedTyping(false);
+        }, 450);
+      }
+    }, 55);
+    return () => window.clearInterval(timer);
+  }, [scriptedTyping]);
+  const handleComposePress = () => {
+    if (
+      p.thread === "佳鑫宝贝" &&
+      p.scriptedComposeEnabled &&
+      !scriptedTyping
+    ) {
+      setScriptedDraft("");
+      setScriptedTyping(true);
+      return true;
+    }
+    return false;
+  };
   const conversations = [
     ...new Set(
       p.items
@@ -305,7 +344,12 @@ export function WeChatSkin(p: SkinProps) {
             onItem={p.onItem}
             onRead={p.onRead}
           />
-          <Compose creator={p.creator} onAdd={p.onAdd} />
+          <Compose
+            creator={p.creator}
+            onAdd={p.onAdd}
+            onPress={handleComposePress}
+            displayText={scriptedDraft}
+          />
         </>
       ) : moments ? (
         <div className="wx-moments">
