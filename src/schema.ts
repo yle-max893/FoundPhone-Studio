@@ -159,26 +159,8 @@ export type Runtime = {
   trace: string[];
 };
 export function initialRuntime(w: Work): Runtime {
-  const now = new Date();
-  const dateParts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Shanghai",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(now);
-  const datePart = (type: string) => dateParts.find((part) => part.type === type)?.value || "00";
-  const nowDate = datePart("year") + "-" + datePart("month") + "-" + datePart("day");
-  const nowText = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Shanghai",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).format(now);
-  const messageTimes: Record<string, string> = Object.fromEntries(
-    (w.data.wechat ?? []).map((item) => [item.id, nowText]),
-  );
   return {
-    date: nowDate,
+    date: w.phone.date,
     elapsedMs: 0,
     clockRemainderMs: 0,
     scheduled: [],
@@ -197,8 +179,8 @@ export function initialRuntime(w: Work): Runtime {
     endings: [],
     choices: [],
     messages: {},
-    messageTimes,
-    time: nowText,
+    messageTimes: {},
+    time: w.phone.time,
     trace: [],
   };
 }
