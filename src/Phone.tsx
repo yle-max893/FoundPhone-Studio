@@ -554,10 +554,36 @@ function PhoneRuntime({
                       current.messages.wechat = [
                         ...(current.messages.wechat ?? []),
                         addMessage("event-jiaxin-report", work.phone.owner, "夹心，我手机里突然出现了一个莫名其妙的账号，一直发奇怪的信息", true),
-                        addMessage("event-jiaxin-reply-01", "佳鑫宝贝", "？", false),
-                        addMessage("event-jiaxin-reply-02", "佳鑫宝贝", "啥，你发过来看看", false),
                       ];
                       current.variables.jiaxin_report_sent = true;
+                      update(current);
+                      window.setTimeout(() => {
+                        const latest = structuredClone(runtimeRef.current);
+                        if ((latest.messages.wechat ?? []).some((item) => item.id === "event-jiaxin-reply-01")) return;
+                        const replyTime = latest.time;
+                        latest.messages.wechat = [
+                          ...(latest.messages.wechat ?? []),
+                          {
+                            ...addMessage("event-jiaxin-reply-01", "佳鑫宝贝", "？", false),
+                            time: (latest.date ?? work.phone.date ?? "2026-09-01") + " " + replyTime,
+                          },
+                        ];
+                        update(latest);
+                      }, 850);
+                      window.setTimeout(() => {
+                        const latest = structuredClone(runtimeRef.current);
+                        if ((latest.messages.wechat ?? []).some((item) => item.id === "event-jiaxin-reply-02")) return;
+                        const replyTime = latest.time;
+                        latest.messages.wechat = [
+                          ...(latest.messages.wechat ?? []),
+                          {
+                            ...addMessage("event-jiaxin-reply-02", "佳鑫宝贝", "啥，你发过来看看", false),
+                            time: (latest.date ?? work.phone.date ?? "2026-09-01") + " " + replyTime,
+                          },
+                        ];
+                        update(latest);
+                      }, 2050);
+                      return;
                     }
                     update(current);
                   }}
