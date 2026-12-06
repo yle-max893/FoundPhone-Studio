@@ -235,8 +235,10 @@ function PhoneRuntime({
       .get(work.id)
       .then((saved) => {
         if (!active) return;
-        if (saved && saved.state.revision === work.updatedAt)
-          setOwn(saved.state);
+        if (saved && saved.state.revision === work.updatedAt) {
+          const clock = getBeijingClock();
+          setOwn({ ...saved.state, date: clock.date, time: clock.time, clockRemainderMs: 0 });
+        }
         else {
           setOwn(dispatch(work, initialRuntime(work), "start"));
           if (saved) setLoadError("作品已更新，已开始新的进度。");
