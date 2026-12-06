@@ -59,8 +59,8 @@ function Avatar({
   src?: string;
 }) {
   return (
-    <span className={`skin-avatar ${round ? "round" : ""}`}>
-      {safeMedia(src)?.startsWith("data:image/") ? (
+    <span className={`skin-avatar ${round ? "round" : ""} ${name === "老公" ? "avatar-black" : ""}`}>
+      {name === "老公" ? null : safeMedia(src)?.startsWith("data:image/") ? (
         <img src={safeMedia(src)} alt="" />
       ) : (
         name.slice(0, 1)
@@ -357,7 +357,11 @@ export function WeChatSkin(p: SkinProps) {
                 )
                 .map((t) => {
                   const list = p.items.filter((i) => i.title === t),
-                    last = list.at(-1)!;
+                    last = list.at(-1)!,
+                    contactAvatar =
+                      list.find((i) => i.sender !== p.owner && i.avatar)?.avatar ??
+                      list.find((i) => i.sender === t && i.avatar)?.avatar ??
+                      "";
                   return (
                     <button
                       className="wx-chat-row"
@@ -369,7 +373,7 @@ export function WeChatSkin(p: SkinProps) {
                       }}
                     >
                       <span className="wx-chat-avatar">
-                        <Avatar name={t} src={last.avatar} />
+                        <Avatar name={t} src={contactAvatar} />
                         {!readThreads.includes(t) &&
                           list.some((i) => !i.read) && (
                             <b className="wx-unread">
