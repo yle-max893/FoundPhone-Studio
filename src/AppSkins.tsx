@@ -104,7 +104,6 @@ function MessageList({
   onItem,
   onRead,
   whatsapp = false,
-  virtualTime,
   messageTimes,
 }: {
   items: Item[];
@@ -112,7 +111,6 @@ function MessageList({
   onItem: (i: Item) => void;
   onRead: (id: string) => void;
   whatsapp?: boolean;
-  virtualTime?: string;
   messageTimes?: Record<string, string>;
 }) {
   const shownTime = (item: Item) => messageTimes?.[item.id] ?? item.time.slice(-5);
@@ -299,7 +297,6 @@ export function WeChatSkin(p: SkinProps) {
         <>
           <MessageList
             items={p.items.filter((i) => i.title === p.thread)}
-            virtualTime={p.virtualTime}
             messageTimes={p.messageTimes}
             creator={p.creator}
             onItem={p.onItem}
