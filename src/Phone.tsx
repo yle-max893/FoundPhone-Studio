@@ -898,6 +898,21 @@ function Media({ item }: { item: Item }) {
     </div>
   );
 }
+function relativeMessageTime(value: string, currentDate: string, currentTime: string): string {
+  const match = value.match(/^(\\d{4})-(\\d{2})-(\\d{2})[ T](\\d{1,2}):(\\d{2})/);
+  if (!match) return value;
+  const [, y, mo, d, h, mi] = match;
+  const sent = Date.UTC(Number(y), Number(mo) - 1, Number(d), Number(h), Number(mi));
+  const nowMatch = currentDate.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);
+  const timeMatch = currentTime.match(/^(\\d{1,2}):(\\d{2})$/);
+  if (!nowMatch || !timeMatch) return value.slice(-5);
+  const now = Date.UTC(Number(nowMatch[1]), Number(nowMatch[2]) - 1, Number(nowMatch[3]), Number(timeMatch[1]), Number(timeMatch[2]));
+  const minutes = Math.max(0, Math.floor((now - sent) / 60000));
+  if (minutes < 1) return "刚刚";
+  if (minutes < 60) return `${minutes}分钟前`;
+  if (minutes < 1440) return `${Math.floor(minutes / 60)}小时前`;
+  return "昨天";
+}
 function AppContent({
   app,
   name,
@@ -933,6 +948,13 @@ function AppContent({
   const [unlocks, setUnlocks] = useState<string[]>([]);
   const [pwError, setPwError] = useState("");
   const [likes, setLikes] = useState<string[]>([]);
+  const messageTimes = Object.fromEntries(items.map((item) => {
+    if (item.sender === "老公") return [item.id, state.time];
+    const sentAt = state.messageTimes?.[item.id];
+    if (sentAt) return [item.id, relativeMessageTime(sentAt, state.date ?? work.phone.date, state.time)];
+    if (item.id.startsWith("event-")) return [item.id, relativeMessageTime(item.time, state.date ?? work.phone.date, state.time)];
+    return [item.id, "昨天"];
+  }));
   const shown = items
     .filter((i) => creator || visible(i, state))
     .filter((i) =>
@@ -1033,6 +1055,7 @@ function AppContent({
               appId={app.id}
               owner={work.phone.owner}
               virtualTime={state.time}
+              messageTimes={messageTimes}
               ui={state.ui?.[app.id]}
               onUi={creator ? undefined : onUi}
               name={name}
