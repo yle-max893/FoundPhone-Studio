@@ -496,6 +496,15 @@ function PhoneRuntime({
                   creator={creator}
                   state={s}
                   onRead={(id) => event("read", id)}
+                  onCompose={(thread) => {
+                    if (app === "wechat" && thread === "佳鑫宝贝")
+                      event("compose", thread);
+                  }}
+                  scriptedComposeEnabled={
+                    app === "wechat" &&
+                    s.unlocked.includes("wx-husband-07") &&
+                    s.variables.jiaxin_report_sent !== true
+                  }
                   onEdit={(item) => onEdit?.(app, item)}
                   onAdd={() => onAdd?.(app)}
                   onBack={() => setApp("")}
@@ -925,6 +934,8 @@ function AppContent({
   onBack,
   onSettings,
   onUi,
+  onCompose,
+  scriptedComposeEnabled,
   work,
 }: {
   app: AppPlugin;
@@ -938,6 +949,8 @@ function AppContent({
   onBack: () => void;
   onSettings?: () => void;
   onUi?: (key: string, value: UiValue) => void;
+  onCompose?: (thread: string) => void;
+  scriptedComposeEnabled?: boolean;
   work: Work;
 }) {
   const [detail, setDetail] = useState<Item | null>(null);
@@ -951,8 +964,8 @@ function AppContent({
   const messageTimes = Object.fromEntries(items.map((item) => {
     if (item.sender === "老公") return [item.id, state.time];
     const sentAt = state.messageTimes?.[item.id];
-    if (sentAt) return [item.id, relativeMessageTime(sentAt, state.date ?? work.phone.date, state.time)];
-    if (item.id.startsWith("event-")) return [item.id, relativeMessageTime(item.time, state.date ?? work.phone.date, state.time)];
+    if (sentAt) return [item.id, relativeMessageTime(sentAt, state.date ?? work.phone.date ?? "", state.time)];
+    if (item.id.startsWith("event-")) return [item.id, relativeMessageTime(item.time, state.date ?? work.phone.date ?? "", state.time)];
     return [item.id, "昨天"];
   }));
   const shown = items
@@ -1067,6 +1080,8 @@ function AppContent({
               onBack={onBack}
               thread={thread}
               onThread={setThread}
+              onCompose={onCompose}
+              scriptedComposeEnabled={scriptedComposeEnabled}
             />
           </Suspense>
         </div>
