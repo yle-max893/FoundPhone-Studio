@@ -43,10 +43,11 @@ export function testStory(story: Story, work: Work) {
         state = advance(work, state, step.advanceMs);
       if (step.event) state = dispatch(work, state, step.event, step.target);
     }
-    if (t.ending) {
-      if (!state.endings.includes(t.ending))
-        errors.push(t.name + ": 未到达结局 " + t.ending);
-      else reached.add(t.ending);
+    const expectedEnding = t.ending;
+    if (typeof expectedEnding === "string" && expectedEnding.length > 0) {
+      if (!state.endings.includes(expectedEnding))
+        errors.push(t.name + ": 未到达结局 " + expectedEnding);
+      else reached.add(expectedEnding);
     }
     for (const id of t.expectUnlocked)
       if (!state.unlocked.includes(id)) errors.push(t.name + ": 未解锁 " + id);
