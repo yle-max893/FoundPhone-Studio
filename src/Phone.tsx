@@ -66,6 +66,13 @@ import {
 } from "./schema";
 import { dispatch, choose, visible, advance } from "./engine";
 import { db } from "./persistence";
+function getBeijingClock() {
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now);
+  const part = (type: string) => parts.find((p) => p.type === type)?.value || "00";
+  const time = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(now);
+  return { date: part("year") + "-" + part("month") + "-" + part("day"), time };
+}
 class AppLoadBoundary extends Component<
   { children: ReactNode; onBack: () => void },
   { error: string }
@@ -255,10 +262,13 @@ function PhoneRuntime({
     if (creator || !ready) return;
     const interval = setInterval(() => {
       const previous = runtimeRef.current;
-      const next = advance(work, previous, 1000);
+      const advanced = advance(work, previous, 1000);
+      const clock = getBeijingClock();
+      const next = { ...advanced, date: clock.date, time: clock.time, clockRemainderMs: 0 };
       runtimeRef.current = next;
       const changed =
         next.time !== previous.time ||
+        next.date !== previous.date ||
         next.trace.join() !== previous.trace.join() ||
         (next.scheduled?.length ?? 0) !== (previous.scheduled?.length ?? 0) ||
         (next.scheduled?.length ?? 0) > 0 ||
@@ -315,7 +325,7 @@ function PhoneRuntime({
   useEffect(() => {
     if (app && !work.apps.some((a) => a.id === app && a.installed)) setApp("");
   }, [app, work.apps]);
-  const displayTime = creator ? work.phone.time : s.time || work.phone.time;
+  const displayTime = creator ? work.phone.time : s.time || getBeijingClock().time;
   const plugin = getApp(app);
   useEffect(() => {
     const count = s.notifications.length;
