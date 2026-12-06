@@ -39,10 +39,8 @@ function apply(a: Action, s: Runtime, w: Work) {
       break;
     case "unlock":
       if (!s.unlocked.includes(a.key)) s.unlocked.push(a.key);
-      if (a.key.startsWith("wx-zx-ch1-")) {
-        s.messageTimes ??= {};
-        s.messageTimes[a.key] = s.time;
-      }
+      s.messageTimes ??= {};
+      s.messageTimes[a.key] = `${s.date ?? "2026-09-01"} ${s.time}`;
       break;
     case "hide":
       if (!s.hidden.includes(a.key)) s.hidden.push(a.key);
@@ -80,6 +78,7 @@ function apply(a: Action, s: Runtime, w: Work) {
           title: "新消息",
           sender: w.phone.owner,
           body: String(a.value),
+          time: `${s.date ?? "2026-09-01"} ${s.time}`,
         }),
       ];
       break;
