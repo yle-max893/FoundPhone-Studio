@@ -38,6 +38,8 @@ import {
   useState,
   useRef,
   Suspense,
+  Component,
+  type ReactNode,
   type CSSProperties,
 } from "react";
 import { AnimatePresence } from "motion/react";
@@ -64,6 +66,29 @@ import {
 } from "./schema";
 import { dispatch, choose, visible, advance } from "./engine";
 import { db } from "./persistence";
+class AppLoadBoundary extends Component<
+  { children: ReactNode; onBack: () => void },
+  { error: string }
+> {
+  state = { error: "" };
+  static getDerivedStateFromError(error: unknown) {
+    return { error: error instanceof Error ? error.message : String(error) };
+  }
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="catalog-loading app-load-error" role="alert">
+          <strong>这个软件没有正常加载</strong>
+          <p>{this.state.error}</p>
+          <button onClick={this.props.onBack}>返回手机桌面</button>
+          <button onClick={() => window.location.reload()}>刷新后重试</button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export function AppIcon({
   id,
   name,
@@ -441,6 +466,7 @@ function PhoneRuntime({
                 creator={creator}
                 origin={launchOrigin}
               >
+                <AppLoadBoundary key={app} onBack={() => setApp("")}>
                 <AppContent
                   app={plugin}
                   name={
@@ -476,6 +502,7 @@ function PhoneRuntime({
                   }}
                   work={work}
                 />
+                </AppLoadBoundary>
               </AppWindow>
             ) : (
               <HomeLauncher
