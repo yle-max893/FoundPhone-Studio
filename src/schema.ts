@@ -154,6 +154,7 @@ export type Runtime = {
   endings: string[];
   choices: { label: string; target: string }[];
   messages: Record<string, Item[]>;
+  messageTimes?: Record<string, string>;
   time: string;
   trace: string[];
 };
@@ -178,6 +179,7 @@ export function initialRuntime(w: Work): Runtime {
     endings: [],
     choices: [],
     messages: {},
+    messageTimes: {},
     time: w.phone.time,
     trace: [],
   };
