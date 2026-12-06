@@ -116,7 +116,7 @@ function MessageList({
   const shownTime = (item: Item) => messageTimes?.[item.id] ?? item.time.slice(-5);
   return (
     <div className={`skin-messages ${whatsapp ? "wa-wallpaper" : ""}`}>
-      <div className="skin-date">{items[0]?.time.slice(0, 10)}</div>
+      <div className="skin-date">{items[0] ? messageTimes?.[items[0].id] ?? items[0].time.slice(0, 10) : ""}</div>
       {items.map((i) => (
         <div
           key={i.id}
