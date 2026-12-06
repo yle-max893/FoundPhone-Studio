@@ -103,13 +103,16 @@ function MessageList({
   onItem,
   onRead,
   whatsapp = false,
+  virtualTime,
 }: {
   items: Item[];
   creator: boolean;
   onItem: (i: Item) => void;
   onRead: (id: string) => void;
   whatsapp?: boolean;
+  virtualTime?: string;
 }) {
+  const shownTime = (item: Item) => item.id.startsWith("wx-zx-ch1-") && virtualTime ? virtualTime : item.time.slice(-5);
   return (
     <div className={`skin-messages ${whatsapp ? "wa-wallpaper" : ""}`}>
       <div className="skin-date">{items[0]?.time.slice(0, 10)}</div>
@@ -136,7 +139,7 @@ function MessageList({
               i.body
             )}
             <small className={whatsapp ? undefined : "wx-message-time"}>
-              {i.time.slice(-5)}{" "}
+              {shownTime(i)}{" "}
               {whatsapp && i.outgoing && <CheckCheck size={11} />}
             </small>
           </button>
@@ -293,6 +296,7 @@ export function WeChatSkin(p: SkinProps) {
         <>
           <MessageList
             items={p.items.filter((i) => i.title === p.thread)}
+            virtualTime={p.virtualTime}
             creator={p.creator}
             onItem={p.onItem}
             onRead={p.onRead}
@@ -376,7 +380,7 @@ export function WeChatSkin(p: SkinProps) {
                         <strong>{t}</strong>
                         <p>{last.body}</p>
                       </div>
-                      <time>{last.time.slice(-5)}</time>
+                      <time>{last.id.startsWith("wx-zx-ch1-") && p.virtualTime ? p.virtualTime : last.time.slice(-5)}</time>
                     </button>
                   );
                 })}
