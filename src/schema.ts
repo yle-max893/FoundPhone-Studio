@@ -58,6 +58,8 @@ export const actionSchema = z.object({
   ]),
   key: z.string(),
   value: z.union([z.string(), z.number(), z.boolean()]),
+  kind: z.enum(["text", "image", "audio", "video", "file", "transfer", "call", "order", "note", "post", "event"]).optional(),
+  media: z.string().optional(),
 });
 export type Action = z.infer<typeof actionSchema>;
 export const nodeSchema = z.object({
