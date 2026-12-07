@@ -583,7 +583,6 @@ function PhoneRuntime({
                       current.variables.jiaxin_report_sent = true;
                       update(current);
                       return;
-                    }
                     } else if (
                       current.variables.husband_screenshot_sent === true &&
                       current.variables.jiaxin_replies_complete === true &&
