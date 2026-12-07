@@ -135,8 +135,8 @@ function MessageList({
           >
             {["image", "audio", "video"].includes(i.kind) ? (
               i.id === "event-jiaxin-screenshot" && i.media ? (
-                <img src={i.media} alt="聊天截图"
-                  style={{ display: "block", width: 160, maxWidth: "100%", height: "auto", border: 0, outline: 0, boxShadow: "none", borderRadius: 4 }} />
+                <img className="wechat-screenshot-message" src={i.media} alt="聊天截图"
+                  style={{ display: "block", width: 160, maxWidth: "100%", height: "auto", border: 0, outline: 0, boxShadow: "none", borderRadius: 4, background: "transparent" }} />
               ) : <ItemMedia item={i} />
             ) : i.kind === "transfer" ? (
               <div className="skin-transfer">
