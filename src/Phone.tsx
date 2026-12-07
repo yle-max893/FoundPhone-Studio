@@ -337,7 +337,8 @@ function PhoneRuntime({
         husbandSequenceTimer.current = setTimeout(() => {
           husbandCountRef.current = 1;
           setHusbandMessagesShown(1);
-          setBanner("老公：宝宝，在干嘛呢？");
+          const firstHusbandMessage = work.data.wechat?.find((item) => item.id === "wx-husband-01");
+          setBanner(firstHusbandMessage ? "老公：" + firstHusbandMessage.body : "老公：");
           husbandMessageTimer.current = setInterval(() => {
             const next = husbandCountRef.current + 1;
             husbandCountRef.current = next;
@@ -550,6 +551,30 @@ function PhoneRuntime({
                       ];
                       current.ui = { ...current.ui, wechat: { ...current.ui?.wechat, screenshotDraft: "" } };
                       current.variables.husband_screenshot_sent = true;
+                      update(current);
+                      const replies = [
+                        ["event-jiaxin-reply-01", "？"],
+                        ["event-jiaxin-reply-02", "恶作剧？谁这么闲"],
+                        ["event-jiaxin-reply-03", "苏苏你一个人在家吗？要不要我过去陪你"],
+                      ] as const;
+                      replies.forEach(([id, body], index) => {
+                        window.setTimeout(() => {
+                          const latest = structuredClone(runtimeRef.current);
+                          if ((latest.messages.wechat ?? []).some((item) => item.id === id)) return;
+                          const replyTime = latest.time;
+                          latest.messages.wechat = [
+                            ...(latest.messages.wechat ?? []),
+                            {
+                              ...addMessage(id, "佳鑫宝贝", body, false),
+                              time: (latest.date ?? work.phone.date ?? "2026-09-01") + " " + replyTime,
+                            },
+                          ];
+                          if (index === replies.length - 1) latest.variables.jiaxin_replies_complete = true;
+                          latest.notifications.push("佳鑫宝贝：" + body);
+                          update(latest);
+                        }, 850 + index * 1350);
+                      });
+                      return;
                     } else if (current.variables.jiaxin_report_sent !== true) {
                       current.messages.wechat = [
                         ...(current.messages.wechat ?? []),
@@ -557,33 +582,18 @@ function PhoneRuntime({
                       ];
                       current.variables.jiaxin_report_sent = true;
                       update(current);
-                      window.setTimeout(() => {
-                        const latest = structuredClone(runtimeRef.current);
-                        if ((latest.messages.wechat ?? []).some((item) => item.id === "event-jiaxin-reply-01")) return;
-                        const replyTime = latest.time;
-                        latest.messages.wechat = [
-                          ...(latest.messages.wechat ?? []),
-                          {
-                            ...addMessage("event-jiaxin-reply-01", "佳鑫宝贝", "？", false),
-                            time: (latest.date ?? work.phone.date ?? "2026-09-01") + " " + replyTime,
-                          },
-                        ];
-                        update(latest);
-                      }, 850);
-                      window.setTimeout(() => {
-                        const latest = structuredClone(runtimeRef.current);
-                        if ((latest.messages.wechat ?? []).some((item) => item.id === "event-jiaxin-reply-02")) return;
-                        const replyTime = latest.time;
-                        latest.messages.wechat = [
-                          ...(latest.messages.wechat ?? []),
-                          {
-                            ...addMessage("event-jiaxin-reply-02", "佳鑫宝贝", "啥，你发过来看看", false),
-                            time: (latest.date ?? work.phone.date ?? "2026-09-01") + " " + replyTime,
-                          },
-                        ];
-                        update(latest);
-                      }, 2050);
                       return;
+                    }
+                    } else if (
+                      current.variables.husband_screenshot_sent === true &&
+                      current.variables.jiaxin_replies_complete === true &&
+                      current.variables.jiaxin_owner_reply_sent !== true
+                    ) {
+                      current.messages.wechat = [
+                        ...(current.messages.wechat ?? []),
+                        addMessage("event-jiaxin-owner-reply", work.phone.owner, "aiya没事啦，估计也是谁在恶作剧，我删掉他", true),
+                      ];
+                      current.variables.jiaxin_owner_reply_sent = true;
                     }
                     update(current);
                   }}
@@ -621,10 +631,51 @@ function PhoneRuntime({
                       ui: { ...current.ui, wechat: { ...current.ui?.wechat, screenshotDraft: screenshot } },
                     });
                   }}
+                  onDeleteThread={(thread) => {
+                    if (app !== "wechat" || thread !== "老公") return;
+                    const current = structuredClone(runtimeRef.current);
+                    if (current.variables.jiaxin_owner_reply_sent !== true || current.variables.husband_delete_attempted === true) return;
+                    current.variables.husband_delete_attempted = true;
+                    current.notifications.push("删除失败，账号异常");
+                    update(current);
+                    const replies = [
+                      ["event-husband-delete-01", "你是在尝试删掉我吗宝宝？"],
+                      ["event-husband-delete-02", "删不掉对不对？"],
+                      ["event-husband-delete-03", "我给宝宝送了个礼物哦，开门拿快递"],
+                      ["event-husband-delete-04", "别怕，是用颜料给你染的，喜欢吗？"],
+                    ] as const;
+                    replies.forEach(([id, body], index) => {
+                      window.setTimeout(() => {
+                        const latest = structuredClone(runtimeRef.current);
+                        if ((latest.messages.wechat ?? []).some((item) => item.id === id)) return;
+                        const sentAt = latest.time;
+                        latest.messages.wechat = [
+                          ...(latest.messages.wechat ?? []),
+                          {
+                            id, title: "老公", body, richText: "", meta: {},
+                            time: (latest.date ?? work.phone.date ?? "2026-09-01") + " " + sentAt,
+                            sender: "老公", avatar: "", kind: "text", media: "",
+                            hidden: false, unlock: "", password: "", folder: "",
+                            favorite: false, outgoing: false, read: false, likes: 0, comments: [],
+                          },
+                        ];
+                        latest.notifications.push("老公：" + body);
+                        update(latest);
+                      }, 650 + index * 1650);
+                    });
+                  }}
                   scriptedComposeEnabled={
                     app === "wechat" &&
                     husbandMessagesShown >= 7 &&
-                    s.variables.jiaxin_report_sent !== true
+                    (s.variables.jiaxin_report_sent !== true ||
+                      (s.variables.husband_screenshot_sent === true &&
+                        s.variables.jiaxin_replies_complete === true &&
+                        s.variables.jiaxin_owner_reply_sent !== true))
+                  }
+                  scriptedComposeText={
+                    s.variables.jiaxin_report_sent === true
+                      ? "aiya没事啦，估计也是谁在恶作剧，我删掉他"
+                      : "夹心，我手机里突然出现了一个莫名其妙的账号，一直发奇怪的信息"
                   }
                   onEdit={(item) => onEdit?.(app, item)}
                   onAdd={() => onAdd?.(app)}
@@ -1057,7 +1108,9 @@ function AppContent({
   onUi,
   onCompose,
   onThreadChange,
+  onDeleteThread,
   scriptedComposeEnabled,
+  scriptedComposeText,
   work,
 }: {
   app: AppPlugin;
@@ -1073,7 +1126,9 @@ function AppContent({
   onUi?: (key: string, value: UiValue) => void;
   onCompose?: (thread: string, media?: string) => void;
   onThreadChange?: (thread: string) => void;
+  onDeleteThread?: (thread: string) => void;
   scriptedComposeEnabled?: boolean;
+  scriptedComposeText?: string;
   work: Work;
 }) {
   const [detail, setDetail] = useState<Item | null>(null);
@@ -1204,8 +1259,10 @@ function AppContent({
               thread={thread}
               onThread={(next) => { setThread(next); onThreadChange?.(next); }}
               onCompose={onCompose}
+              onDeleteThread={onDeleteThread}
               readIds={state.read}
               scriptedComposeEnabled={scriptedComposeEnabled}
+              scriptedComposeText={scriptedComposeText}
             />
           </Suspense>
         </div>
