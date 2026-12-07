@@ -3,7 +3,7 @@
   "id": "su-xinhao-found-phone",
   "title": "《苏新皓的手机-01》",
   "description": "虚构的爱情向捡手机互动故事。当前版本呈现苏新皓手机尚未触发剧情时的日常初始状态。",
-  "revision": 9,
+  "revision": 10,
   "phone": {
     "owner": "苏新皓",
     "date": "2026-11-17",
@@ -1057,30 +1057,86 @@
       {
         "id": "search-01",
         "title": "鸡胸肉做法",
-        "body": "搜索历史 · 简单健康晚餐",
+        "body": "搜索历史",
         "kind": "event",
-        "time": "今天 18:10"
+        "time": "更早"
       },
       {
         "id": "search-02",
         "title": "钩织帽子教程",
-        "body": "搜索历史 · 新手入门",
+        "body": "搜索历史",
         "kind": "event",
-        "time": "昨天 21:12"
+        "time": "更早"
       },
       {
         "id": "search-03",
-        "title": "男生怎么追男生",
+        "title": "藏针法",
         "body": "搜索历史",
         "kind": "event",
-        "time": "昨天 00:42"
+        "time": "更早"
       },
       {
         "id": "search-04",
+        "title": "苹果最好吃的做法",
+        "body": "搜索历史",
+        "kind": "event",
+        "time": "更早"
+      },
+      {
+        "id": "search-05",
+        "title": "突然特别容易困是为什么",
+        "body": "搜索历史",
+        "kind": "event",
+        "time": "更早"
+      },
+      {
+        "id": "search-06",
+        "title": "减脂餐黄金搭配",
+        "body": "搜索历史",
+        "kind": "event",
+        "time": "更早"
+      },
+      {
+        "id": "search-07",
+        "title": "感觉睡眠变沉了是为什么",
+        "body": "搜索历史",
+        "kind": "event",
+        "time": "更早"
+      },
+      {
+        "id": "search-08",
+        "title": "喜欢一个人的表现",
+        "body": "搜索历史",
+        "kind": "event",
+        "time": "最近"
+      },
+      {
+        "id": "search-09",
+        "title": "怎么追男生",
+        "body": "搜索历史",
+        "kind": "event",
+        "time": "最近"
+      },
+      {
+        "id": "search-10",
+        "title": "男生怎么追男生",
+        "body": "搜索历史",
+        "kind": "event",
+        "time": "最近"
+      },
+      {
+        "id": "search-11",
+        "title": "瓦",
+        "body": "搜索历史",
+        "kind": "event",
+        "time": "最近"
+      },
+      {
+        "id": "search-12",
         "title": "无畏契约新手教程",
         "body": "搜索历史",
         "kind": "event",
-        "time": "前天 20:33"
+        "time": "最近"
       }
     ]
   },
