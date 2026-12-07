@@ -49,7 +49,9 @@ export type SkinProps = {
   thread: string;
   onThread: (s: string) => void;
   onCompose?: (thread: string, media?: string) => void;
+  onDeleteThread?: (thread: string) => void;
   scriptedComposeEnabled?: boolean;
+  scriptedComposeText?: string;
   readIds?: string[];
 };
 function Avatar({
@@ -193,6 +195,7 @@ export function WeChatSkin(p: SkinProps) {
     [searchOpen, setSearchOpen] = useState(false),
     [utility, setUtility] = useState("");
   const [screenshotPreviewVisible, setScreenshotPreviewVisible] = useState(false);
+  const [deleteErrorVisible, setDeleteErrorVisible] = useState(false);
   const lastPreviewImage = useRef("");
   useEffect(() => {
     const image = typeof p.ui?.screenshotDraft === "string" ? p.ui.screenshotDraft : "";
@@ -233,7 +236,7 @@ export function WeChatSkin(p: SkinProps) {
   const [scriptedReady, setScriptedReady] = useState(false);
   const composeCallback = useRef(p.onCompose);
   composeCallback.current = p.onCompose;
-  const scriptedText = "夹心，我手机里突然出现了一个莫名其妙的账号，一直发奇怪的信息";
+  const scriptedText = p.scriptedComposeText ?? "夹心，我手机里突然出现了一个莫名其妙的账号，一直发奇怪的信息";
   useEffect(() => {
     if (!scriptedTyping) return;
     let index = 0;
@@ -249,7 +252,7 @@ export function WeChatSkin(p: SkinProps) {
       }
     }, 55);
     return () => window.clearInterval(timer);
-  }, [scriptedTyping]);
+  }, [scriptedTyping, scriptedText]);
   const handleComposePress = () => {
     if (
       p.thread === "佳鑫宝贝" &&
@@ -360,6 +363,7 @@ export function WeChatSkin(p: SkinProps) {
       {utility ? (
         <div className="skin-scroll wx-utility">
           {utility === "聊天信息" && (
+            <>
             <div className="wx-members">
               {[
                 ...new Set(
@@ -377,6 +381,26 @@ export function WeChatSkin(p: SkinProps) {
                 </div>
               ))}
             </div>
+            {p.thread === "老公" && (
+              <button
+                type="button"
+                className="wx-delete-account"
+                style={{ display: "block", width: "calc(100% - 32px)", margin: "28px 16px", padding: "14px", border: "0", borderRadius: 8, color: "#e5484d", background: "rgba(229,72,77,.10)", fontSize: 15 }}
+                onClick={() => {
+                  p.onDeleteThread?.(p.thread);
+                  setDeleteErrorVisible(true);
+                }}
+              >
+                删除该账号
+              </button>
+            )}
+            {deleteErrorVisible && (
+              <div role="alertdialog" aria-label="删除失败" style={{ position: "absolute", zIndex: 90, left: 28, right: 28, top: "42%", padding: 22, borderRadius: 14, background: "#fff", color: "#222", textAlign: "center", boxShadow: "0 8px 32px rgba(0,0,0,.28)" }}>
+                <strong>删除失败，账号异常</strong>
+                <button type="button" onClick={() => setDeleteErrorVisible(false)} style={{ display: "block", width: "100%", marginTop: 18, padding: 10, border: 0, borderRadius: 8, background: "#07c160", color: "#fff" }}>确定</button>
+              </div>
+            )}
+            </>
           )}
           {p.items
             .filter((i) => i.folder === utility)
