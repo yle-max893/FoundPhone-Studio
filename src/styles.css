@@ -5033,3 +5033,18 @@ label {
 .dark-phone .wx-voice-duration {
   color: #b8b8b8;
 }
+
+
+/* Outgoing WeChat screenshots are image messages, not green text bubbles. */
+.skin-message.outgoing .skin-bubble:has(.wechat-screenshot-message) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+.skin-message.outgoing .skin-bubble:has(.wechat-screenshot-message) > small {
+  display: block;
+  color: #999;
+  text-align: right;
+  padding-top: 4px;
+}
