@@ -630,6 +630,7 @@ function PhoneRuntime({
                       ui: { ...current.ui, wechat: { ...current.ui?.wechat, screenshotDraft: screenshot } },
                     });
                   }}
+                  canDeleteHusband={s.variables.jiaxin_owner_reply_sent === true}
                   onDeleteThread={(thread) => {
                     if (app !== "wechat" || thread !== "老公") return;
                     const current = structuredClone(runtimeRef.current);
@@ -1108,6 +1109,7 @@ function AppContent({
   onCompose,
   onThreadChange,
   onDeleteThread,
+  canDeleteHusband,
   scriptedComposeEnabled,
   scriptedComposeText,
   work,
@@ -1126,6 +1128,7 @@ function AppContent({
   onCompose?: (thread: string, media?: string) => void;
   onThreadChange?: (thread: string) => void;
   onDeleteThread?: (thread: string) => void;
+  canDeleteHusband?: boolean;
   scriptedComposeEnabled?: boolean;
   scriptedComposeText?: string;
   work: Work;
@@ -1259,6 +1262,7 @@ function AppContent({
               onThread={(next) => { setThread(next); onThreadChange?.(next); }}
               onCompose={onCompose}
               onDeleteThread={onDeleteThread}
+              canDeleteHusband={canDeleteHusband}
               readIds={state.read}
               scriptedComposeEnabled={scriptedComposeEnabled}
               scriptedComposeText={scriptedComposeText}
