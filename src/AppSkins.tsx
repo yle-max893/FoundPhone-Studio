@@ -50,6 +50,7 @@ export type SkinProps = {
   onThread: (s: string) => void;
   onCompose?: (thread: string, media?: string) => void;
   onDeleteThread?: (thread: string) => void;
+  canDeleteHusband?: boolean;
   scriptedComposeEnabled?: boolean;
   scriptedComposeText?: string;
   readIds?: string[];
@@ -381,7 +382,7 @@ export function WeChatSkin(p: SkinProps) {
                 </div>
               ))}
             </div>
-            {p.thread === "老公" && (
+            {p.thread === "老公" && p.canDeleteHusband && (
               <button
                 type="button"
                 className="wx-delete-account"
